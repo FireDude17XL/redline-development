@@ -118,32 +118,33 @@ window.REDLINE_APPS = [
     repo: "FireDude17XL/redline-tones-releases", // not created yet; downloadsPublic keeps links hidden
     downloadsPublic: false,                      // no public download yet: page shows "Coming soon"
     sourcePublic: false,
-    tagline: "A guitar amp and effects studio for Windows, as an app and a VST3 plugin.",
-    tags: ["Audio", "Guitar", "Windows", "VST3"],
+    tagline: "Turn your computer into a guitar rig.",
+    tags: ["Audio", "Guitar", "Windows"],
     icon: "assets/redline-tones/icon.png",
-    version: "1.4.4",
+    version: "1.5.0",
+    released: "2026-12-03",
     about: [
-      "Redline Tones is a guitar amp and effects app for Windows. Plug in your guitar through an audio interface and build a full rig: pedals, amp, cabinet and microphones, all with original DSP and artwork. It runs as a standalone app or as a VST3 plugin in your DAW.",
-      "Lay out pedals on a pedalboard, run the amp through a modelled cab or your own impulse response, and save the whole rig as a tone you can come back to, share, or pick up from the online Tone Store."
+      "Redline Tones turns your computer into a guitar rig: seven tube amp models, cabinets with movable mics, 32 pedals on a drag-and-drop pedalboard, a tuner and Tone Boards for your setlists. Plug into your audio interface and play.",
+      "Plug in, pick your audio interface, set your input level, choose a tone. The first launch walks you through all four. Use headphones if your speakers share the interface; the input starts muted so it can't feed back."
     ],
     features: [
       "Seven built-in amp voices, from sparkling cleans and blues to plexi crunch and modern high gain, oversampled 4× for a smooth top end",
       "Load Neural Amp Modeler (.nam) captures in place of the built-in amps",
       "Cabinet section with six modelled cabs and two virtual mics, or load your own impulse responses",
-      "31 pedals: gate, compressor, drives and fuzz, modulation, delays and reverb, wah, octave and pitch shifters, harmonizer, synth and more",
+      "32 pedals: gate, compressor, drives and fuzz, modulation, delays and reverb, wah, octave and pitch shifters, harmonizer, synth and more",
       "Free-form pedalboard with cables, where the chain order is the signal order; place pedals before or after the amp",
       "Tone Library with favourites and recents, plus nine factory tones to start from",
-      "Online Tone Store for sharing and downloading tones",
-      "Built-in tuner and MIDI learn on any control",
-      "In-app updates that verify each download before installing"
+      "Tone Boards: put your tones in setlist order and step through them with the arrow keys",
+      "Built-in tuner and MIDI learn on any control"
     ],
     sections: [
       {
         title: "Requirements",
         bullets: [
-          "Windows 10 or 11, 64-bit, with a CPU that supports AVX2",
-          "An audio interface is recommended; ASIO drivers give the lowest latency",
-          "The VST3 plugin works in any VST3 host"
+          "Windows 10 or 11, 64-bit",
+          "An audio interface with a guitar input (ASIO recommended)",
+          "Headphones or studio monitors",
+          "Installs for your user only; no admin rights needed"
         ]
       }
     ],
