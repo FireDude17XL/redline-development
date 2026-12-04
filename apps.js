@@ -121,8 +121,8 @@ window.REDLINE_APPS = [
     tagline: "Turn your computer into a guitar rig.",
     tags: ["Audio", "Guitar", "Windows"],
     icon: "assets/redline-tones/icon.png",
-    version: "1.5.0",
-    released: "2026-12-03",
+    version: "1.5.2",
+    released: "2026-12-04",
     about: [
       "Redline Tones turns your computer into a guitar rig: seven tube amp models, cabinets with movable mics, 32 pedals on a drag-and-drop pedalboard, a tuner and Tone Boards for your setlists. Plug into your audio interface and play.",
       "Plug in, pick your audio interface, set your input level, choose a tone. The first launch walks you through all four. Use headphones if your speakers share the interface; the input starts muted so it can't feed back."
@@ -133,6 +133,7 @@ window.REDLINE_APPS = [
       "Cabinet section with six modelled cabs and two virtual mics, or load your own impulse responses",
       "32 pedals: gate, compressor, drives and fuzz, modulation, delays and reverb, wah, octave and pitch shifters, harmonizer, synth and more",
       "Free-form pedalboard with cables, where the chain order is the signal order; place pedals before or after the amp",
+      "Built-in Recorder: record yourself, loop and overdub layers with undo, set a loop region, play along with a backing track and save to WAV",
       "Tone Library with favourites and recents, plus nine factory tones to start from",
       "Tone Boards: put your tones in setlist order and step through them with the arrow keys",
       "Built-in tuner and MIDI learn on any control"
