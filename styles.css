@@ -31,8 +31,8 @@ section{margin-bottom:64px}
 .search:focus{outline:none;border-color:var(--red)}
 .empty{grid-column:1/-1}
 /* tiles */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.tile{position:relative;display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:16px;transition:border-color .2s,transform .2s,background .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;grid-auto-rows:1fr}
+.tile{position:relative;display:flex;gap:16px;align-items:flex-start;padding:22px 56px 22px 22px;height:100%;background:var(--surface);border:1px solid var(--border);border-radius:16px;transition:border-color .2s,transform .2s,background .2s}
 .tile:hover{border-color:var(--red);transform:translateY(-2px);background:#17171c}
 .tile-body{min-width:0;flex:1}
 .tile h3{margin:0;font-size:19px;letter-spacing:-.01em}
@@ -104,3 +104,4 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:14px;bor
 .dl-list li>div{display:flex;flex-direction:column;min-width:0}
 .dl-list .btn{flex:none;padding:8px 14px}
 .side-links+.side-links{margin-top:14px}
+.tile .tagline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
