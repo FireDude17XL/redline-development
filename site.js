@@ -25,17 +25,27 @@
   }
 
   // App tile used on Home and Apps pages
+  // Tiles show their tags on one line: the first 3, then a "+N" chip listing the rest on hover
+  function tileTagsHtml(a) {
+    const tags = a.tags || [], shown = tags.slice(0, 3), rest = tags.slice(3);
+    return shown.map((t) => `<span>${esc(t)}</span>`).join("") +
+      (rest.length ? `<span class="more" title="${esc(tags.join(", "))}">+${rest.length}</span>` : "");
+  }
   function tile(a) {
     return `
       <a class="tile" href="${appUrl(a)}">
-        <div class="app-icon">${iconHtml(a)}</div>
-        <div class="tile-body">
-          <h3>${esc(a.name)}</h3>
-          <p class="tagline">${esc(a.tagline)}</p>
-          <div class="tags">${tagsHtml(a)}</div>
+        <div class="tile-top">
+          <div class="app-icon">${iconHtml(a)}</div>
+          <div class="tile-body">
+            <h3>${esc(a.name)}</h3>
+            <p class="tagline">${esc(a.tagline)}</p>
+          </div>
+        </div>
+        <div class="tile-foot">
+          <div class="tags">${tileTagsHtml(a)}</div>
+          <span class="arrow" aria-hidden="true">→</span>
         </div>
         <span class="tile-version" data-repo="${esc(a.repo)}"></span>
-        <span class="arrow" aria-hidden="true">→</span>
       </a>`;
   }
   function fillVersions(root) {
