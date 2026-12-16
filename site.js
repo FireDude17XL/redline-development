@@ -106,7 +106,9 @@
     $("#downloads").innerHTML = `<ul class="dl-list">${list.map((d) => `
       <li>
         <div><strong>${esc(d.platform)}</strong>${d.note ? `<span class="muted small">${esc(d.note)}</span>` : ""}</div>
-        <a class="btn ${d === best ? "primary" : "ghost"}" href="${esc(d.url)}"${d.os === "web" || d.os === "iphone" ? ' target="_blank" rel="noopener"' : " download"}>${esc(d.label || "Download")}</a>
+        ${STORE_BADGES[d.store]
+          ? `<a class="store-badge" href="${esc(d.url)}" target="_blank" rel="noopener"><img src="${STORE_BADGES[d.store].src}" alt="${STORE_BADGES[d.store].alt}" height="40"></a>`
+          : `<a class="btn ${d === best ? "primary" : "ghost"}" href="${esc(d.url)}"${d.os === "web" || d.os === "iphone" ? ' target="_blank" rel="noopener"' : " download"}>${esc(d.label || "Download")}</a>`}
       </li>`).join("")}</ul>`;
   }
 
@@ -134,7 +136,6 @@
         <div class="app-hero-cta">
           <a class="btn primary lg" id="dl" href="#downloads-sec">Download</a>
           <span class="muted small" id="dl-note">Checking…</span>
-          ${storeBadgesHtml(a)}
         </div>
       </section>
 
@@ -155,7 +156,6 @@
           ${(a.sections || []).map((s) => `<section><h2>${esc(s.title)}</h2>${(s.paragraphs || []).map((p) => `<p class="prose">${esc(p)}</p>`).join("")}${(s.bullets || []).length ? `<ul class="features">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</section>`).join("")}
           <section id="downloads-sec">
             <h2>Downloads</h2>
-            ${storeBadgesHtml(a)}
             <div id="downloads" class="panel"><span class="muted">Checking latest release…</span></div>
           </section>
         </div>
@@ -173,6 +173,7 @@
               ${a.sourcePublic !== false ? `<a href="${ghUrl(a)}">Source code</a>` : ""}
             </div>`}
           </div>
+          ${storeBadgesHtml(a)}
         </aside>
       </div>`;
 

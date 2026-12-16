@@ -104,7 +104,7 @@ window.REDLINE_APPS = [
       // os: windows | mac | iphone | web. The big button picks the visitor's platform.
       { os: "windows", platform: "Windows", label: "Download installer (86 MB)", url: "https://scrambl.duckdns.org/download/windows", note: "Unsigned: if SmartScreen warns, choose More info → Run anyway. Runs in the system tray." },
       { os: "mac", platform: "Mac", label: "Download disk image (182 MB)", url: "https://scrambl.duckdns.org/download/mac", note: "Apple Silicon and Intel. Unsigned: allow it once under Privacy & Security → Open Anyway." },
-      { os: "iphone", platform: "iPhone and iPad", label: "Get on the App Store", button: "Get on the App Store", url: "https://apps.apple.com/us/app/scrambl-private-chat/id6839503342", note: "Scrambl for iPhone and iPad, free on the App Store." },
+      { os: "iphone", store: "app-store", platform: "iPhone and iPad", label: "Get on the App Store", button: "Get on the App Store", url: "https://apps.apple.com/us/app/scrambl-private-chat/id6839503342", note: "Scrambl for iPhone and iPad, free on the App Store." },
       { os: "web", platform: "Web", label: "Open web app", button: "Open Scrambl", url: "https://scrambl.duckdns.org/", note: "Works in any modern browser." }
     ],
     screenshots: [
