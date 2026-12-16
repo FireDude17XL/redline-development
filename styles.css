@@ -117,3 +117,5 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:14px;bor
 .dl-list .store-badge{flex:none;display:inline-block;border-radius:8px;line-height:0}
 .dl-list .store-badge img{height:40px;width:auto;display:block}
 .dl-list .store-badge:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+.tags .tag-icon{display:inline-flex;align-items:center;gap:5px}
+.tags .tag-icon img{width:12px;height:12px;object-fit:contain;display:block;opacity:.85}

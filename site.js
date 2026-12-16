@@ -9,7 +9,13 @@
   const ghUrl = (a) => `https://github.com/${a.repo}`;
   const iconHtml = (a) =>
     /\.(png|jpe?g|svg|webp|gif)$/i.test(a.icon || "") ? `<img src="${esc(a.icon)}" alt="">` : esc(a.icon || a.name[0]);
-  const tagsHtml = (a) => (a.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
+  // Platform tags get a small greyscale icon in front of the name
+  const TAG_ICONS = { windows: "assets/platforms/windows.svg", mac: "assets/platforms/mac.png", macos: "assets/platforms/mac.png" };
+  const tagHtml = (t) => {
+    const icon = TAG_ICONS[String(t).toLowerCase()];
+    return icon ? `<span class="tag-icon"><img src="${icon}" alt="" width="12" height="12">${esc(t)}</span>` : `<span>${esc(t)}</span>`;
+  };
+  const tagsHtml = (a) => (a.tags || []).map(tagHtml).join("");
 
   // Latest release, cached per page load
   const relCache = {};
@@ -34,7 +40,7 @@
   }
   function tileTagsHtml(a) {
     const tags = a.tags || [], shown = tags.slice(0, 3), rest = tags.slice(3);
-    return shown.map((t) => `<span>${esc(t)}</span>`).join("") +
+    return shown.map(tagHtml).join("") +
       (rest.length ? `<span class="more" title="${esc(tags.join(", "))}">+${rest.length}</span>` : "");
   }
   function tile(a) {
