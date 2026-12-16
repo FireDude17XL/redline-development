@@ -109,3 +109,8 @@ footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:14px;bor
 .dl-list .btn{flex:none;padding:8px 14px}
 .side-links+.side-links{margin-top:14px}
 .tile .tagline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.store-badges{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 14px}
+.store-badges a{display:inline-block;padding:2px;border-radius:8px;line-height:0}
+.store-badges img{height:40px;width:auto;display:block}
+.store-badges a:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+.app-hero-cta .store-badges{margin:6px 0 0}

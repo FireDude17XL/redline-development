@@ -26,6 +26,12 @@
 
   // App tile used on Home and Apps pages
   // Tiles show their tags on one line: the first 3, then a "+N" chip listing the rest on hover
+  // Official store badges (unmodified artwork in assets/badges), from an app's optional storeLinks
+  const STORE_BADGES = { "app-store": { src: "assets/badges/app-store.svg", alt: "Download on the App Store" } };
+  function storeBadgesHtml(a) {
+    const links = (a.storeLinks || []).filter((l) => l && l.url && STORE_BADGES[l.store]);
+    return links.length ? `<div class="store-badges">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><img src="${STORE_BADGES[l.store].src}" alt="${STORE_BADGES[l.store].alt}" height="40"></a>`).join("")}</div>` : "";
+  }
   function tileTagsHtml(a) {
     const tags = a.tags || [], shown = tags.slice(0, 3), rest = tags.slice(3);
     return shown.map((t) => `<span>${esc(t)}</span>`).join("") +
@@ -128,6 +134,7 @@
         <div class="app-hero-cta">
           <a class="btn primary lg" id="dl" href="#downloads-sec">Download</a>
           <span class="muted small" id="dl-note">Checking…</span>
+          ${storeBadgesHtml(a)}
         </div>
       </section>
 
@@ -148,6 +155,7 @@
           ${(a.sections || []).map((s) => `<section><h2>${esc(s.title)}</h2>${(s.paragraphs || []).map((p) => `<p class="prose">${esc(p)}</p>`).join("")}${(s.bullets || []).length ? `<ul class="features">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</section>`).join("")}
           <section id="downloads-sec">
             <h2>Downloads</h2>
+            ${storeBadgesHtml(a)}
             <div id="downloads" class="panel"><span class="muted">Checking latest release…</span></div>
           </section>
         </div>
