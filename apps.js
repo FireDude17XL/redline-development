@@ -115,8 +115,7 @@ window.REDLINE_APPS = [
   {
     id: "redline-tones",
     name: "Redline Tones",
-    repo: "FireDude17XL/redline-tones-releases", // not created yet; downloadsPublic keeps links hidden
-    downloadsPublic: false,                      // no public download yet: page shows "Coming soon"
+    repo: "FireDude17XL/redline-tones-releases", // public releases-only repo (source stays private)
     sourcePublic: false,
     tagline: "Turn your computer into a guitar rig.",
     tags: ["Audio", "Guitar", "Windows"],
@@ -145,7 +144,8 @@ window.REDLINE_APPS = [
           "Windows 10 or 11, 64-bit",
           "An audio interface with a guitar input (ASIO recommended)",
           "Headphones or studio monitors",
-          "Installs for your user only; no admin rights needed"
+          "Installs for your user only; no admin rights needed",
+          "Windows SmartScreen may warn about an unknown publisher; choose More info → Run anyway"
         ]
       }
     ],
