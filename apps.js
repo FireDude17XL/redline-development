@@ -153,5 +153,48 @@ window.REDLINE_APPS = [
       }
     ],
     screenshots: []
+  },
+  {
+    id: "groove",
+    name: "Groove",
+    repo: "FireDude17XL/groove-releases",          // public releases-only repo (not created yet)
+    downloadsPublic: false,                      // no public release yet: page shows "Coming soon"; remove once v0.1.0 is published
+    sourcePublic: false,
+    tagline: "A vinyl record player for the music you're already playing.",
+    tags: ["Music", "Windows"],
+    icon: "assets/apps/groove/icon.png",
+    version: "0.1.0",
+    released: "2026-12-16",
+    about: [
+      "Groove turns whatever you're listening to into a record on a turntable. The song spins as a vinyl record with a moving tonearm, with the album sleeve beside it.",
+      "It works with Spotify, Apple Music and any app that shows up in Windows' media controls. Flip through your album collection in a record crate and start music right from Groove."
+    ],
+    features: [
+      "Now Playing: the album on a spinning record with the sleeve beside it, and real side letters (A/B, plus C/D on long albums pressed as two records)",
+      "Immersive Mode: the artwork fills the screen behind a 3D turntable, with animated album covers where they exist and frosted glass that follows the cover's colours",
+      "Widescreen artwork for albums without an animated cover",
+      "Collection: flip through your Spotify or Apple Music albums in a record crate, or browse songs, artists and playlists, and play them from Groove",
+      "Lyrics and song info panels",
+      "Controls hide when the mouse rests, and Settings live in one window with pages"
+    ],
+    sections: [
+      {
+        title: "Requirements",
+        bullets: [
+          "Windows 10 or 11, 64-bit (uses Microsoft Edge WebView2, which the installer adds on Windows 10 if it's missing)",
+          "Spotify Premium to start music from the Collection; showing what's playing works with any account",
+          "Installs for your user only; no admin rights needed",
+          "Windows SmartScreen may warn about an unknown publisher; choose More info → Run anyway"
+        ]
+      }
+    ],
+    screenshots: [
+      { src: "assets/apps/groove/screenshots/now-playing.webp", caption: "Now Playing on a spinning record" },
+      { src: "assets/apps/groove/screenshots/immersive.webp", caption: "Immersive Mode with a 3D turntable" },
+      { src: "assets/apps/groove/screenshots/immersive-widescreen.webp", caption: "Widescreen artwork in Immersive Mode" },
+      { src: "assets/apps/groove/screenshots/collection-crate.webp", caption: "Flip through your collection in a record crate" },
+      { src: "assets/apps/groove/screenshots/collection-grid.webp", caption: "Album grid with sides and tracks" },
+      { src: "assets/apps/groove/screenshots/settings.webp", caption: "Settings" }
+    ]
   }
 ];
