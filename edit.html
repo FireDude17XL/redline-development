@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editor · Redline Development</title>
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="edit.css?v=202612171659">
+</head>
+<body>
+  <!-- Sign in: a GitHub fine-grained token, kept only in this browser -->
+  <section id="signin" class="signin" hidden>
+    <div class="card">
+      <img src="assets/brand/logo.png" alt="" width="56" height="56">
+      <h1>Website editor</h1>
+      <p>Paste a GitHub fine-grained token with <b>Contents: Read and write</b> on <code>FireDude17XL/redline-development</code> only. It stays in this browser and is sent only to GitHub.</p>
+      <form id="signin-form">
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token" required>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+      <p id="signin-error" class="error" role="alert"></p>
+      <details>
+        <summary>How do I make a token?</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>, signed in as FireDude17XL.</li>
+          <li>Name it "Redline website editor" and pick an expiry.</li>
+          <li>Resource owner: FireDude17XL. Repository access: <b>Only select repositories</b> → redline-development.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b> (Metadata: Read-only is added automatically). Nothing else.</li>
+          <li>Generate, copy the token and paste it above.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- Editor -->
+  <div id="editor" class="editor" hidden>
+    <header class="bar">
+      <div class="bar-left">
+        <img src="assets/brand/logo.png" alt="" width="28" height="28">
+        <strong>Editor</strong>
+        <select id="page-select" aria-label="Page to preview"></select>
+      </div>
+      <div class="bar-right">
+        <span id="status" class="status" role="status"></span>
+        <label class="toggle"><input type="checkbox" id="phone"> Phone width</label>
+        <button id="undo" class="btn ghost" type="button" disabled>Undo unsaved changes</button>
+        <button id="publish" class="btn primary" type="button" disabled>Publish</button>
+        <button id="signout" class="btn ghost" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="main">
+      <aside class="side">
+        <nav class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="site">Site</button>
+          <button type="button" role="tab" data-tab="apps">Apps</button>
+          <button type="button" role="tab" data-tab="theme">Theme</button>
+        </nav>
+        <div id="panel" class="panel-body"></div>
+      </aside>
+      <div class="stage">
+        <p class="hint">Click any outlined text in the preview to edit it in place. Lists, images and settings are on the left.</p>
+        <div class="frame-wrap"><iframe id="preview" title="Site preview"></iframe></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publish summary -->
+  <dialog id="publish-dialog">
+    <form method="dialog">
+      <h2>Publish these changes?</h2>
+      <ul id="diff-list"></ul>
+      <label class="field"><span>Commit message</span><input id="commit-msg" type="text"></label>
+      <p id="publish-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button id="publish-go" value="go" class="btn primary">Publish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="edit.js?v=202612171659"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202612161952">
+  <link rel="stylesheet" href="styles.css?v=202612171659">
 </head>
 <body data-page="home">
   <header class="nav">
@@ -22,24 +22,23 @@
   <main>
     <section class="hero">
       <div class="redline" aria-hidden="true"></div>
-      <h1>Everything we build,<br><span class="accent">one place to get it.</span></h1>
-      <p class="lead">Official downloads for every Redline Development app and service, always pointing at the latest release.</p>
-      <a class="btn primary lg" href="apps.html">Browse all apps</a>
+      <h1><span data-site="hero.titleLine1">Everything we build,</span><br><span class="accent" data-site="hero.titleLine2">one place to get it.</span></h1>
+      <p class="lead" data-site="hero.lead">Official downloads for every Redline Development app and service, always pointing at the latest release.</p>
+      <a class="btn primary lg" href="apps.html" data-site="hero.button">Browse all apps</a>
     </section>
 
     <section>
-      <div class="section-head"><h2>Featured apps</h2><a class="link" href="apps.html">View all <span id="app-count"></span> →</a></div>
+      <div class="section-head"><h2 data-site="featured.title">Featured apps</h2><a class="link" href="apps.html"><span data-site="featured.viewAll">View all</span> <span id="app-count"></span> →</a></div>
       <div id="featured" class="grid"></div>
     </section>
 
     <section class="about">
-      <h2>About</h2>
-      <p>Redline Development is a small team shipping mods, apps and services. Every download here comes straight from the project's official GitHub releases.</p>
+      <h2 data-site="about.title">About</h2>
+      <p data-site="about.text">Redline Development is a small team shipping mods, apps and services. Every download here comes straight from the project's official GitHub releases.</p>
     </section>
   </main>
 
-  <footer>© <span data-year></span> Redline Development</footer>
-  <script src="apps.js?v=202612161952"></script>
-  <script src="site.js?v=202612161952"></script>
+  <footer>© <span data-year></span> <span data-site="footer.text">Redline Development</span></footer>
+  <script src="site.js?v=202612171659"></script>
 </body>
 </html>
