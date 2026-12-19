@@ -62,8 +62,8 @@
       "Web"
     ],
     "icon": "assets/scrambl/icon.png",
-    "version": "1.7.0",
-    "released": "2026-11-12",
+    "version": "1.8.1",
+    "released": "2026-12-01",
     "about": [
       "Scrambl is a free, anonymous chat app for Windows, Mac, iPhone and the web. Every message is end-to-end encrypted, there are no sign-ups and no tracking, and the server only ever stores and relays ciphertext it can't read.",
       "It's made for small groups and pairs who want a private chat without handing over a phone number or email. Start a chat, share its link, and talk. Everything else is optional."
@@ -102,14 +102,14 @@
       {
         "os": "windows",
         "platform": "Windows",
-        "label": "Download installer (86 MB)",
+        "label": "Download installer (87 MB)",
         "url": "https://scrambl.duckdns.org/download/windows",
         "note": "Unsigned: if SmartScreen warns, choose More info → Run anyway. Runs in the system tray."
       },
       {
         "os": "mac",
         "platform": "Mac",
-        "label": "Download disk image (182 MB)",
+        "label": "Download disk image (181 MB)",
         "url": "https://scrambl.duckdns.org/download/mac",
         "note": "Apple Silicon and Intel. Unsigned: allow it once under Privacy & Security → Open Anyway."
       },

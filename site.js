@@ -68,8 +68,13 @@
   }
   function fillVersions(root) {
     root.querySelectorAll(".tile-version").forEach((el) => {
-      const a = APPS.find((x) => x.repo === el.dataset.repo);
-      if (a && a.repo) latestRelease(a).then((r) => { if (r) el.textContent = r.tag_name; });
+      const tileEl = el.closest("[data-app]");
+      const a = APPS.find((x) => x.id === (tileEl && tileEl.dataset.app));
+      if (!a) return;
+      // Apps with their own download links (no public GitHub releases) show the version from the catalog
+      const own = () => { if (a.version && (a.downloads || []).length) el.textContent = "v" + String(a.version).replace(/^v/i, ""); };
+      if (a.repo && a.downloadsPublic !== false) latestRelease(a).then((r) => (r ? (el.textContent = r.tag_name) : own()));
+      else own();
     });
   }
 
