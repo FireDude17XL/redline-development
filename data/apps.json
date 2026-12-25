@@ -260,5 +260,45 @@
         "caption": "Settings"
       }
     ]
+  },
+  {
+    "id": "exdeck",
+    "name": "ExDeck",
+    "repo": "FireDude17XL/exdeck-releases",
+    "downloadsPublic": false,
+    "sourcePublic": false,
+    "tagline": "One launcher for every game you own.",
+    "tags": [
+      "Games",
+      "Windows"
+    ],
+    "icon": "assets/apps/exdeck/icon.png",
+    "version": "1.0.0",
+    "released": "2026-12-25",
+    "about": [
+      "ExDeck puts every game you own in one library, whichever store or launcher it came from. Add any .exe, or import your games from Steam, Epic, GOG, Ubisoft, EA and Xbox, and launch them all from one place.",
+      "It keeps track of how long you've played and when you last played each game, and fills your library with cover art so it looks like a shelf rather than a list of files."
+    ],
+    "features": [
+      "A library for any .exe, with search, sort and collections",
+      "List and tile views",
+      "Play, run as admin, or force stop a game",
+      "Playtime and last played for every game",
+      "Import games from Steam, Epic, GOG, Ubisoft, EA and Xbox",
+      "Artwork from SteamGridDB and RAWG (each needs your own free API key), the Steam Store and web image search",
+      "Theme and accent colour settings"
+    ],
+    "sections": [
+      {
+        "title": "Requirements",
+        "bullets": [
+          "Windows 10 version 1809 or later, or Windows 11, 64-bit",
+          ".NET and the Windows App Runtime are included in the installer",
+          "Installs for your user only; no admin rights needed",
+          "Windows SmartScreen may warn about an unknown publisher; choose More info → Run anyway"
+        ]
+      }
+    ],
+    "screenshots": []
   }
 ]
