@@ -241,8 +241,13 @@
         btn.classList.add("disabled");
         btn.removeAttribute("href");
         $("#dl-note").textContent = "No public release yet";
-        if (a.version) $("#d-version").textContent = a.version;
-        if (a.released) $("#d-date").textContent = fmtDate(a.released);
+        // Nothing is out yet, so don't show a version or release date (the editor's preview still shows them to edit)
+        if (PREVIEW) {
+          if (a.version) $("#d-version").textContent = a.version;
+          if (a.released) $("#d-date").textContent = fmtDate(a.released);
+        } else {
+          ["#d-version", "#d-date"].forEach((s) => { const dd = $(s); dd.previousElementSibling.hidden = dd.hidden = true; });
+        }
         dl.innerHTML = a.downloadsPublic === false
           ? `<span class="muted">Downloads for ${esc(a.name)} aren't available yet. Check back soon.</span>`
           : `<span class="muted">No release is published yet. Check <a href="${ghUrl(a)}/releases">GitHub releases</a> for updates.</span>`;
