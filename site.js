@@ -100,6 +100,11 @@
   }
 
 
+  // Which system a release file installs on, from its extension (null for anything that isn't an installer)
+  const INSTALLER_OS = (name) =>
+    /\.(exe|msi|msix)$/i.test(name) ? "windows" : /\.(dmg|pkg)$/i.test(name) ? "mac" : /\.(appimage|deb|rpm)$/i.test(name) ? "linux" : null;
+  const OS_NAMES = { windows: "Windows", mac: "Mac", linux: "Linux" };
+
   // Apps that list their own download links (not GitHub releases)
   function detectOS() {
     const ua = navigator.userAgent, p = navigator.platform || "";
@@ -264,15 +269,36 @@
           : `<span class="muted">No release is published yet. Check <a href="${ghUrl(a)}/releases">GitHub releases</a> for updates.</span>`;
         return;
       }
-      // The button gets the installer when there's exactly one (.exe, .msi, .dmg...), else jumps to the file list
-      const installers = r.assets.filter((x) => /\.(exe|msi|msix|dmg|pkg|appimage|deb|rpm)$/i.test(x.name));
-      const main = r.assets.length === 1 ? r.assets[0] : installers.length === 1 ? installers[0] : null;
-      $("#dl").href = main ? main.browser_download_url : "#downloads-sec";
+      // Installers in the release, by system. Update files (.yml, .blockmap) are already filtered out;
+      // archives such as a Mac .zip are left out of the list whenever there's an installer to offer.
+      const installers = r.assets.filter((x) => INSTALLER_OS(x.name));
+      const systems = [...new Set(installers.map((x) => INSTALLER_OS(x.name)))];
       $("#d-version").textContent = r.tag_name;
       $("#d-date").textContent = fmtDate(r.published_at);
+      if (systems.length > 1) {
+        // One installer per system: the big button matches the visitor's system, and each system gets its own row
+        const rows = systems.map((os) => ({ os, file: installers.find((x) => INSTALLER_OS(x.name) === os) }));
+        const labels = a.platformLabels || {}, notes = a.platformNotes || {};
+        const label = (os) => labels[os] || OS_NAMES[os];
+        const best = rows.find((x) => x.os === detectOS()) || rows[0];
+        const btn = $("#dl");
+        btn.textContent = `Download for ${OS_NAMES[best.os]}`;
+        btn.href = best.file.browser_download_url;
+        $("#dl-note").textContent = `${r.tag_name} · ${fmtDate(r.published_at)} · Other systems below`;
+        dl.innerHTML = `<ul class="dl-list">${rows.map((x) => `
+          <li>
+            <div><strong>${esc(label(x.os))}</strong><span class="muted small">${esc([`${x.file.name} · ${fmtSize(x.file.size)}`, notes[x.os]].filter(Boolean).join(". "))}</span></div>
+            <a class="btn ${x === best ? "primary" : "ghost"}" href="${esc(x.file.browser_download_url)}">Download</a>
+          </li>`).join("")}</ul>`;
+        return;
+      }
+      // One installer (or none): the button gets it, else jumps to the file list
+      const main = r.assets.length === 1 ? r.assets[0] : installers.length === 1 ? installers[0] : null;
+      const files = installers.length ? installers : r.assets;
+      $("#dl").href = main ? main.browser_download_url : "#downloads-sec";
       $("#dl-note").textContent = `${r.tag_name} · ${fmtDate(r.published_at)}`;
-      dl.innerHTML = r.assets.length
-        ? `<ul class="assets">${r.assets.map((x) => `<li><a href="${esc(x.browser_download_url)}">${esc(x.name)}</a><span class="muted">${fmtSize(x.size)}</span></li>`).join("")}</ul>`
+      dl.innerHTML = files.length
+        ? `<ul class="assets">${files.map((x) => `<li><a href="${esc(x.browser_download_url)}">${esc(x.name)}</a><span class="muted">${fmtSize(x.size)}</span></li>`).join("")}</ul>`
         : `<span class="muted">This release has no files attached. See <a href="${esc(r.html_url)}">the release on GitHub</a>.</span>`;
     });
   }

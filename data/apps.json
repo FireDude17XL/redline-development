@@ -308,18 +308,20 @@
     "tagline": "One conversation. Every agent.",
     "tags": [
       "AI",
-      "Windows"
+      "Windows",
+      "Mac"
     ],
     "icon": "assets/apps/siltforge/icon.png",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "released": "2026-12-26",
     "about": [
-      "Siltforge is a Windows desktop chat app for AI coding agents. One conversation can move between OpenAI Codex, Claude Code and Google Antigravity. When you switch agents or one hits a usage limit, the next agent gets the task handed over with its context, so you don't have to explain it again.",
+      "Siltforge is a desktop chat app for AI coding agents, for Windows and Mac. One conversation can move between OpenAI Codex, Claude Code, Gemini CLI and Google Antigravity. When you switch agents or one hits a usage limit, the next agent gets the task handed over with its context, so you don't have to explain it again.",
       "It finds the agent command-line tools you already have installed and signed in, and never handles their logins. There's also a plain Chat mode that uses your own ChatGPT, Claude or Gemini account. Files, diffs, review and a terminal sit in a workspace panel beside the chat, closed until you need it."
     ],
     "features": [
-      "Chat first, with chats grouped by project and a Ctrl+K command palette",
-      "Finds your installed Codex, Claude Code, Antigravity and Gemini CLI automatically",
+      "Chat first, with chats grouped by project and a command palette (Ctrl+K, or ⌘K on Mac)",
+      "A welcome tour that shows which assistants on your computer are ready to use",
+      "Finds your installed Codex, Claude Code, Gemini CLI and Antigravity automatically, and a new chat never starts on one that isn't installed",
       "Chat mode: use your own ChatGPT, Claude or Gemini account as a plain assistant (free accounts work within their limits), or optional paid API keys",
       "Open chats in their own windows and organize them in folders",
       "Handoff cards that show exactly what context was passed to the next agent, with an inspector",
@@ -328,56 +330,73 @@
       "Workspace panel with files, an editor, diffs, review and commit, and terminal tabs",
       "Agent dashboard with usage only as each agent reports it",
       "Git worktrees for parallel work, and a local preview pane for dev servers",
-      "Updates itself: new versions download in the background, then Restart to update"
+      "Smooth motion throughout, and Liquid Glass-style controls on Mac; both follow your Reduce Motion and Reduce Transparency settings",
+      "Updates itself on Windows: new versions download in the background, then Restart to update"
     ],
     "sections": [
       {
         "title": "Early preview",
         "bullets": [
-          "Version 0.8.0 is an early preview",
-          "Tested on macOS and under CrossOver, but not yet on a real Windows PC",
-          "Codex is the only agent verified end to end so far; Claude Code and Antigravity are wired up but not yet tested for real",
-          "Chat mode with the real providers and updating from one version to the next aren't verified yet",
-          "Screenshots are from the Mac build, with replies from the built-in demo agent",
+          "Version 0.9.0 is an early preview",
+          "The Mac version has been tested on one Mac, with Codex; it hasn't been tried on other Macs yet",
+          "The Windows version has been tested under CrossOver and on one real Windows PC",
+          "Codex is the only agent verified end to end so far; Claude Code, Gemini CLI and Antigravity are wired up but not yet tested for real",
+          "Chat mode with the real providers isn't verified yet",
+          "Screenshots use the built-in demo agent; one is from the Windows version, the rest from the Mac",
           "Siltforge is an independent app and isn't affiliated with OpenAI, Anthropic or Google"
         ]
       },
       {
         "title": "Requirements",
         "bullets": [
-          "Windows 10 or 11, 64-bit",
-          "At least one agent's command-line tool (Codex, Claude Code or Antigravity), signed in with its own login",
-          "Git for Windows for the review and commit features",
-          "Installs for your user only; no admin rights needed",
-          "The installer is unsigned, so Windows SmartScreen will warn about an unknown publisher; choose More info → Run anyway"
+          "Windows 10 or 11, 64-bit, or a Mac with Apple Silicon running macOS 12 or later (Intel Macs aren't supported yet)",
+          "At least one agent's command-line tool (Codex, Claude Code, Gemini CLI or Antigravity), signed in with its own login",
+          "Git for the review and commit features (Git for Windows on Windows)",
+          "On Windows it installs for your user only, with no admin rights needed. The installer is unsigned, so Windows SmartScreen will warn about an unknown publisher; choose More info → Run anyway",
+          "The Mac version doesn't update itself yet; download new versions from this page"
+        ]
+      },
+      {
+        "title": "Opening it on a Mac the first time",
+        "paragraphs": [
+          "Siltforge isn't notarized by Apple yet, so macOS blocks it the first time you open it. You only need to do this once."
+        ],
+        "bullets": [
+          "macOS 15 and later: open Siltforge once and click Done on the warning",
+          "Then open System Settings → Privacy & Security, scroll down, click Open Anyway next to Siltforge, and confirm",
+          "macOS 14 and earlier: you can also right-click the app and choose Open"
         ]
       }
     ],
     "screenshots": [
       {
         "src": "assets/apps/siltforge/screenshots/welcome.webp",
-        "caption": "Start a chat in a project or a quick chat"
+        "caption": "A welcome tour on first launch"
       },
       {
-        "src": "assets/apps/siltforge/screenshots/chat-reply.webp",
-        "caption": "Rich replies with code, tables and changed files"
+        "src": "assets/apps/siltforge/screenshots/assistants.webp",
+        "caption": "See which assistants are ready on your computer"
       },
       {
-        "src": "assets/apps/siltforge/screenshots/workspace.webp",
-        "caption": "Review the diff in the workspace panel beside the chat"
+        "src": "assets/apps/siltforge/screenshots/new-chat.webp",
+        "caption": "Start an Agent or Chat conversation"
       },
       {
-        "src": "assets/apps/siltforge/screenshots/handoff.webp",
-        "caption": "Hand the task to another agent and inspect the context"
+        "src": "assets/apps/siltforge/screenshots/command-palette.webp",
+        "caption": "The command palette"
       },
       {
-        "src": "assets/apps/siltforge/screenshots/attachments-plan.webp",
-        "caption": "Attachments, @file mentions and plan mode"
-      },
-      {
-        "src": "assets/apps/siltforge/screenshots/settings.webp",
-        "caption": "Appearance settings"
+        "src": "assets/apps/siltforge/screenshots/whats-new-windows.webp",
+        "caption": "What's new in 0.9.0, on Windows"
       }
-    ]
+    ],
+    "platformLabels": {
+      "windows": "Windows",
+      "mac": "Mac (Apple Silicon)"
+    },
+    "platformNotes": {
+      "windows": "Windows 10 or 11, 64-bit. Unsigned: if SmartScreen warns, choose More info → Run anyway",
+      "mac": "macOS 12 or later on Apple Silicon; Intel Macs aren't supported yet. Not notarized: see the first-open steps below"
+    }
   }
 ]
