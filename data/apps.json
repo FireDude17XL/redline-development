@@ -311,28 +311,33 @@
       "Windows"
     ],
     "icon": "assets/apps/siltforge/icon.png",
-    "version": "0.7.1",
-    "released": "2026-12-25",
+    "version": "0.8.0",
+    "released": "2026-12-26",
     "about": [
       "Siltforge is a Windows desktop chat app for AI coding agents. One conversation can move between OpenAI Codex, Claude Code and Google Antigravity. When you switch agents or one hits a usage limit, the next agent gets the task handed over with its context, so you don't have to explain it again.",
-      "It runs the agent command-line tools you already have installed and signed in, and never handles their logins. Files, diffs, review and a terminal sit in a workspace panel beside the chat, closed until you need it."
+      "It finds the agent command-line tools you already have installed and signed in, and never handles their logins. There's also a plain Chat mode that uses your own ChatGPT, Claude or Gemini account. Files, diffs, review and a terminal sit in a workspace panel beside the chat, closed until you need it."
     ],
     "features": [
       "Chat first, with chats grouped by project and a Ctrl+K command palette",
+      "Finds your installed Codex, Claude Code, Antigravity and Gemini CLI automatically",
+      "Chat mode: use your own ChatGPT, Claude or Gemini account as a plain assistant (free accounts work within their limits), or optional paid API keys",
+      "Open chats in their own windows and organize them in folders",
       "Handoff cards that show exactly what context was passed to the next agent, with an inspector",
       "Attachments and @file mentions",
       "Plan mode: review the agent's plan before anything changes",
       "Workspace panel with files, an editor, diffs, review and commit, and terminal tabs",
       "Agent dashboard with usage only as each agent reports it",
-      "Git worktrees for parallel work, and a local preview pane for dev servers"
+      "Git worktrees for parallel work, and a local preview pane for dev servers",
+      "Updates itself: new versions download in the background, then Restart to update"
     ],
     "sections": [
       {
         "title": "Early preview",
         "bullets": [
-          "Version 0.7.1 is an early preview",
+          "Version 0.8.0 is an early preview",
           "Tested on macOS and under CrossOver, but not yet on a real Windows PC",
           "Codex is the only agent verified end to end so far; Claude Code and Antigravity are wired up but not yet tested for real",
+          "Chat mode with the real providers and updating from one version to the next aren't verified yet",
           "Screenshots are from the Mac build, with replies from the built-in demo agent",
           "Siltforge is an independent app and isn't affiliated with OpenAI, Anthropic or Google"
         ]

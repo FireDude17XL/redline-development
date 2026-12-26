@@ -30,7 +30,7 @@
     if (!relCache[a.repo]) {
       relCache[a.repo] = fetch(`https://api.github.com/repos/${a.repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
         .then((r) => (r.ok ? r.json() : null))
-        .then((d) => d && { ...d, assets: (d.assets || []).filter((x) => !/\.(sha256|sig|asc)$/i.test(x.name)) })
+        .then((d) => d && { ...d, assets: (d.assets || []).filter((x) => !/\.(sha256|sig|asc|ya?ml|blockmap)$/i.test(x.name)) })
         .catch(() => null);
     }
     return relCache[a.repo];
@@ -264,7 +264,10 @@
           : `<span class="muted">No release is published yet. Check <a href="${ghUrl(a)}/releases">GitHub releases</a> for updates.</span>`;
         return;
       }
-      $("#dl").href = r.assets.length === 1 ? r.assets[0].browser_download_url : "#downloads-sec";
+      // The button gets the installer when there's exactly one (.exe, .msi, .dmg...), else jumps to the file list
+      const installers = r.assets.filter((x) => /\.(exe|msi|msix|dmg|pkg|appimage|deb|rpm)$/i.test(x.name));
+      const main = r.assets.length === 1 ? r.assets[0] : installers.length === 1 ? installers[0] : null;
+      $("#dl").href = main ? main.browser_download_url : "#downloads-sec";
       $("#d-version").textContent = r.tag_name;
       $("#d-date").textContent = fmtDate(r.published_at);
       $("#dl-note").textContent = `${r.tag_name} · ${fmtDate(r.published_at)}`;
