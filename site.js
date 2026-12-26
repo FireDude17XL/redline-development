@@ -232,6 +232,17 @@
       update();
     }
 
+    // Screenshots open in an in-page viewer instead of a new tab
+    if (strip) {
+      const links = [...strip.querySelectorAll("figure > a")];
+      const items = links.map((l) => ({ src: l.getAttribute("href"), caption: (l.parentNode.querySelector("figcaption") || {}).textContent || "" }));
+      links.forEach((l, n) => l.addEventListener("click", (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openViewer(items, n, l);
+      }));
+    }
+
     if (a.downloads && a.downloads.length) { renderDirect(a); return; }
     latestRelease(a).then((r) => {
       const dl = $("#downloads");
@@ -321,6 +332,76 @@
       scrollTo(0, y);
     });
     parent.postMessage({ type: "redline-preview-ready", page }, location.origin);
+  }
+
+  // Screenshot viewer: a dialog over the page with the image fitted to the screen, its caption,
+  // previous/next (buttons, arrow keys, swipe) and close (X, Esc, click outside the image)
+  function openViewer(items, start, opener) {
+    let n = start;
+    const many = items.length > 1;
+    const box = document.createElement("div");
+    box.className = "viewer";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Screenshot viewer");
+    box.innerHTML = `
+      <div class="viewer-bar"><span class="viewer-count" aria-live="polite"></span><button type="button" class="viewer-close" aria-label="Close">×</button></div>
+      <div class="viewer-stage"><figure><img alt=""><figcaption></figcaption></figure></div>
+      ${many ? `<button type="button" class="viewer-nav prev" aria-label="Previous screenshot">‹</button><button type="button" class="viewer-nav next" aria-label="Next screenshot">›</button>` : ""}`;
+    const img = box.querySelector("img"), cap = box.querySelector("figcaption"), count = box.querySelector(".viewer-count");
+    const show = (i) => {
+      n = (i + items.length) % items.length;
+      img.src = items[n].src;
+      img.alt = items[n].caption || "Screenshot";
+      cap.textContent = items[n].caption;
+      cap.hidden = !items[n].caption;
+      count.textContent = many ? `${n + 1} / ${items.length}` : "";
+      // Load the neighbours so moving between screenshots is instant
+      if (many) [n + 1, n - 1].forEach((k) => { new Image().src = items[(k + items.length) % items.length].src; });
+    };
+    const close = () => {
+      document.removeEventListener("keydown", onKey, true);
+      box.remove();
+      document.documentElement.classList.remove("viewer-open");
+      document.body.style.paddingRight = "";
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (many && e.key === "ArrowRight") { e.preventDefault(); show(n + 1); }
+      else if (many && e.key === "ArrowLeft") { e.preventDefault(); show(n - 1); }
+      else if (e.key === "Tab") {
+        // Keep keyboard focus inside the viewer
+        const f = [...box.querySelectorAll("button")];
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    };
+    box.querySelector(".viewer-close").addEventListener("click", close);
+    if (many) {
+      box.querySelector(".viewer-nav.prev").addEventListener("click", () => show(n - 1));
+      box.querySelector(".viewer-nav.next").addEventListener("click", () => show(n + 1));
+    }
+    // A click anywhere but the image, its caption or a button closes
+    box.addEventListener("click", (e) => { if (!e.target.closest("img, figcaption, button")) close(); });
+    // Swipe left or right on touch screens
+    let sx = null, sy = 0;
+    box.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (sx === null || !many) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(n + (dx < 0 ? 1 : -1));
+    });
+    // Stop the page scrolling behind, without the layout jumping where a scrollbar disappears
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    if (gap > 0) document.body.style.paddingRight = gap + "px";
+    document.documentElement.classList.add("viewer-open");
+    show(n);
+    document.body.appendChild(box);
+    document.addEventListener("keydown", onKey, true);
+    box.querySelector(".viewer-close").focus();
   }
 
   // Shared bits
