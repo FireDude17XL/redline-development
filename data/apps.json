@@ -304,7 +304,6 @@
     "id": "siltforge",
     "name": "Siltforge",
     "repo": "FireDude17XL/siltforge-releases",
-    "downloadsPublic": false,
     "sourcePublic": false,
     "tagline": "One conversation. Every agent.",
     "tags": [
